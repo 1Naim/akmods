@@ -172,7 +172,7 @@ cleanup_cachedir ()
 	local excluded
 	excluded=$(find /boot -name 'vmlinuz-*' '!' -name '*rescue*' 2>/dev/null | sed 's/.*vmlinuz-//')
 	local -a file_list
-	mapfile -t file_list < <(find /var/cache/akmods -mindepth 3 2>/dev/null | grep -Fv -f <(echo "${excluded}"))
+	mapfile -t file_list < <(find /var/cache/akmods -mindepth 2 -type f -not -name .last.log 2>/dev/null | grep -Fv -f <(echo "${excluded}"))
 	for one_file in "${file_list[@]}"; do
 		if grep -q ".*\.rpm$" <<< "${one_file}" ; then
 			if ! rpm -q "$(basename "${one_file%.rpm}")" >/dev/null ; then
