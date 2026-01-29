@@ -592,6 +592,8 @@ myprog_help ()
 	echo "                        (formatted the same as 'uname -r' would produce)"
 	echo " --rebuild           -- rebuild all, even if they are up to date"
 	echo " --akmod <akmod>     -- build and install only akmod <akmod>"
+	echo " --quiet"
+	echo " --verbose"
 }
 
 
