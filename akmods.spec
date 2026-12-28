@@ -32,6 +32,9 @@ BuildArch:      noarch
 
 BuildRequires:  help2man
 
+# Needed for older branches el8+, noop on f43+
+%{?sysusers_requires_compat}
+
 # not picked up automatically
 Requires:       %{_bindir}/flock
 Requires:       %{_bindir}/time
@@ -76,10 +79,10 @@ Requires(postun): systemd
 Requires: pkgconfig(libelf)
 
 # We need grubby or systemd-boot to know the default kernel
-# On EL7 assumes grubby is there by default - rhbz#2124086
-%if 0%{?fedora} || 0%{?rhel} > 7
 Requires: (grubby or sdubby)
-%endif
+# If using bootctl there is a need to enforce jq to parse the result
+Requires: (jq if sdubby)
+
 
 %description
 Akmods startup script will rebuild akmod packages during system
@@ -143,6 +146,8 @@ help2man -N -i %{SOURCE3} -s 1 \
 install -m0644 -D %{SOURCE21} %{buildroot}%{_sysusersdir}/akmods.conf
 
 
+%pre
+%sysusers_create_compat %{SOURCE21}
 
 %post
 %systemd_post akmods.service
